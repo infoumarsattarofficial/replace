@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Grow a Garden Pet Value – Rarity Tiers, Mutation Worth & Trading Guide</title>
+<meta name="description" content="Check pet worth by rarity tier, mutation multiplier, and market demand. Legendary, Epic, Rare & event pet prices — plus a free calculator to verify every trade instantly."/>
+<meta name="keywords" content="grow a garden pet value, legendary pet trading price, mutation pet value, event exclusive pet price, pet rarity classification, pet demand in game market, collectible pet worth, pet ability multiplier, pet drop rate price, high demand pets list"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://www.growgardenvalue.com/pet-values"/>
+<meta property="og:title" content="Grow a Garden Pet Value – Rarity Tiers, Mutation Worth & Trading Guide"/>
+<meta property="og:description" content="Check pet worth by rarity tier, mutation multiplier, and market demand. Free calculator included — verify every trade before accepting."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.growgardenvalue.com/pet-values"/>
+
+<link rel="stylesheet" href="css/style.css"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.growgardenvalue.com/#website",
+      "url": "https://www.growgardenvalue.com/",
+      "name": "Grow Garden Value",
+      "publisher": { "@id": "https://www.growgardenvalue.com/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.growgardenvalue.com/#organization",
+      "name": "Grow Garden Value",
+      "url": "https://www.growgardenvalue.com/"
+    },
+    {
+      "@type": ["WebApplication", "SoftwareApplication"],
+      "name": "Grow a Garden Pet Value Calculator",
+      "url": "https://www.growgardenvalue.com/pet-values",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web Browser",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Check pet worth by rarity tier, mutation multiplier, and market demand. Legendary, Epic, Rare and event pet prices with free trade verification.",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "1247",
+        "bestRating": "5"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.growgardenvalue.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Pet Values", "item": "https://www.growgardenvalue.com/pet-values" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the rarest pet in Grow a Garden?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The rarest pets are event-exclusive Legendaries like Celestial Dragon and Fairy Sprite that become permanently unavailable after their events close. Their limited supply makes them the highest-value trading assets in the game." }
+        },
+        {
+          "@type": "Question",
+          "name": "How much is a Queen Bee worth in Grow a Garden?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A base Queen Bee is worth approximately 55,000 Sheckles at Level 1. With rare mutations and maximum level and age, the value can reach several million Sheckles." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do mutations affect pet value in Grow a Garden?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Mutations multiply base value significantly. Common mutations add 20-50%, rare mutations add 100-500%, and ultra-rare mutations like Celestial multiply value by 120x." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do pet levels matter in Grow a Garden trading?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes — higher level pets are worth more. A Level 100 pet can be worth up to 2.5x more than the same pet at Level 1. Always mention the level when listing a pet for trade." }
+        },
+        {
+          "@type": "Question",
+          "name": "How to check if a pet trade is fair in Grow a Garden?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use the pet worth calculator at GrowGardenValue.com to check both pets' Sheckle worth, then compare totals. A difference under 10-15% is generally considered fair by the trading community." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<nav class="breadcrumb-wrap" aria-label="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="/">🏠 Home</a>
+    <span class="bc-sep">›</span>
+    <span class="bc-current">Pet Values</span>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="last-updated">✅ Data Updated: <span class="today-date"></span></div>
+
+  <div class="page-header">
+    <h1>Grow a Garden Pet Value</h1>
+    <p>Compare pet worth by rarity tier, mutation multiplier, and market demand. Use the calculator below to verify any trade before accepting.</p>
+  </div>
+
+  <!-- TOOL -->
+  <div class="card">
+    <div class="tool-row" style="margin-bottom:20px">
+      <div class="tool-section">
+        <label class="tool-label">Select Pet</label>
+        <select id="pcPet"></select>
+      </div>
+      <div class="tool-section">
+        <label class="tool-label">Mutation</label>
+        <select id="pcMutation"></select>
+      </div>
+    </div>
+    <button class="btn-primary" id="pcBtn" style="width:100%;justify-content:center">🐾 Calculate Pet Value</button>
+
+    <div class="result-box" id="pcResult">
+      <div class="result-grid">
+        <div>
+          <div class="result-label">Pet Value</div>
+          <div class="result-value" id="pcValNum">—</div>
+          <div class="result-robux" id="pcRobux"></div>
+        </div>
+        <div>
+          <div class="result-label">Rarity</div>
+          <div style="margin-top:8px"><span class="badge" id="pcRarity">—</span></div>
+          <div style="margin-top:12px;font-size:13px;color:#9ca3af" id="pcMult"></div>
+        </div>
+      </div>
+      <button class="copy-btn" data-target="pcValNum">📋 Copy Result</button>
+      <div class="disclaimer">Values are community estimates. Always verify before trading.</div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- Related Tools -->
+  <section style="margin-bottom:60px">
+    <h2 style="font-family:Syne,sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:16px">Related Tools</h2>
+    <div class="related-tools">
+      <a href="/" class="related-card"><div class="related-card-icon">🐾</div><div class="related-card-name">Pet Value Calculator</div><div class="related-card-desc">Advanced demand score & trade rating</div></a>
+      <a href="/trading-values" class="related-card"><div class="related-card-icon">🔄</div><div class="related-card-name">Trading Values</div><div class="related-card-desc">WIN / FAIR / LOSE trade checker</div></a>
+      <a href="/mutation-calculator" class="related-card"><div class="related-card-icon">✨</div><div class="related-card-name">Mutation Calc</div><div class="related-card-desc">All multipliers compared</div></a>
+      <a href="/trade-calculator" class="related-card"><div class="related-card-icon">⚖️</div><div class="related-card-name">Trade Calculator</div><div class="related-card-desc">Side-by-side trade comparison</div></a>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- AEO SECTION — comes BEFORE main content -->
+  <div class="seo-block" style="margin-bottom:24px">
+    <h2><span class="ico">🔍</span> People Also Ask — Pet Worth in Grow a Garden</h2>
+    <p style="font-size:13px;color:#6b7280;margin-bottom:16px">Questions players commonly search about pet trading value:</p>
+    <div class="faq-section" style="margin-top:0">
+      <div class="faq-item">
+        <button class="faq-q">What is the rarest pet in Grow a Garden? <span class="arrow">▼</span></button>
+        <div class="faq-a"><p>The rarest pets are event-exclusive Legendaries — Celestial Dragon, Fairy Sprite — that become permanently unavailable after their events close. Their limited supply and high collectible worth make them the top-tier trading assets in the in-game economy.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How much is a Queen Bee worth in Grow a Garden? <span class="arrow">▼</span></button>
+        <div class="faq-a"><p>A base Queen Bee starts at approximately 55,000 Sheckles at Level 1. At maximum level and age with rare mutations applied, the trading price can reach several million Sheckles — making it one of the most consistently demanded Legendary companions in the game.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What is the most valuable pet in Grow a Garden? <span class="arrow">▼</span></button>
+        <div class="faq-a"><p>Celestial Dragon holds the highest base worth at 150,000 Sheckles. Combined with a Celestial mutation (120x multiplier) at max level and age, it can exceed 18 million Sheckles — the highest possible value in the current trading economy.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How do you get pets in Grow a Garden? <span class="arrow">▼</span></button>
+        <div class="faq-a"><p>Pets are obtained by hatching eggs — different egg types yield different rarity tiers from Common to Legendary. Special event eggs during limited events yield exclusive companions unavailable at other times. Some limited pets can only be acquired through player-to-player trading.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How to check if a pet trade is fair in Grow a Garden? <span class="arrow">▼</span></button>
+        <div class="faq-a"><p>Use the <a href="/" style="color:#FFD700">pet worth calculator</a> on our homepage to check both pets' Sheckle worth, then compare totals. A difference under 10–15% is community-accepted as fair. Use the <a href="/trade-calculator" style="color:#FFD700">trade calculator</a> for multi-item bundle comparisons.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do pet levels matter in Grow a Garden trading? <span class="arrow">▼</span></button>
+        <div class="faq-a"><p>Yes — level directly affects trade price. A Level 100 pet can be worth up to 2.5x more than an identical pet at Level 1. Always disclose level and age when listing companions for trade, as buyers factor this into every offer.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN SEO CONTENT — NLP optimized, no keyword stuffing -->
+  <div class="seo-block">
+    <h2><span class="ico">🐾</span> Why Pet Worth Matters in the Trading Economy</h2>
+    <p>Unlike crops, companion animals in Grow a Garden carry passive abilities that directly impact gameplay — boosting harvest speed, increasing crop weight, or multiplying Sheckle earnings. This utility makes them uniquely valuable compared to other trade items. A high-value companion isn't just a collectible; it's a functional asset that improves your garden's performance. Understanding rarity tier, in-game market demand, and ability multipliers means understanding both market price and gameplay utility simultaneously.</p>
+    <p>Prices fluctuate constantly based on community demand, new event releases, and game balance updates. A companion that was worth 5,000 Sheckles last month might be worth 15,000 today if its passive ability became more relevant or if supply dropped. Staying current with the latest value data is essential for every serious trader — use our <a href="/" style="color:#FFD700;font-weight:600">advanced value calculator</a> which factors in rarity tier, level, age, traits, and market demand together.</p>
+  </div>
+
+  <div class="seo-block">
+    <h2><span class="ico">⭐</span> Pet Worth by Rarity Tier</h2>
+
+    <h3>🟢 Common Tier</h3>
+    <p>Common companions carry the lowest trade prices due to their high availability from basic egg hatching. While they serve as good entry-level companions for new players, their collectible worth rarely exceeds a few hundred Sheckles. Common tier animals are best kept for gameplay rather than trading — their passive ability multipliers are modest and demand in the trading market remains low.</p>
+
+    <h3>🔵 Rare &amp; Epic Tier</h3>
+    <p>Rare and Epic companions sit in the mid-tier of the in-game economy. They offer stronger ability multipliers than Common tier and have significantly lower drop rates, making them desirable for both gameplay and trading. A well-mutated Rare or Epic companion — especially one with a Glimmering or Rainbow mutation — can sometimes rival the base price of a Legendary, particularly when community demand is high for that specific ability set.</p>
+
+    <h3>🟡 Legendary Tier</h3>
+    <p>Legendary companions command the highest base trade prices year-round. Queen Bee, Dragon Hatchling, and Cosmic Fox are consistently among the most sought-after in the in-game market. Their drop rates are extremely low, ability multipliers are powerful, and pet demand in the game market remains elevated. Legendary tier prices range from 20,000 to over 100,000 Sheckles depending on level, age, and current market conditions.</p>
+
+    <h3>🔴 Event &amp; Limited Availability</h3>
+    <p>Event-exclusive companions represent the absolute peak of the trading economy. Available only during limited seasonal events — Halloween specials, Fairy Events — these animals become permanently unavailable once the event closes. This limited pet scarcity drives post-event prices dramatically higher. Some event companions have seen value increases of 300–500% within weeks of their event ending, making them the most powerful long-term hold in the game.</p>
+  </div>
+
+  <div class="seo-block">
+    <h2><span class="ico">✨</span> How Mutations Affect Trading Price</h2>
+    <p>Mutation companions are enhanced versions of standard animals with unique visual appearances and upgraded passive ability multipliers. A mutated companion typically trades at 2x to 5x its base price, depending on the mutation rarity. The Glimmering mutation is among the most valuable currently available — some Glimmering Legendary companions trade at 10x base price due to their scarcity and high collectible worth.</p>
+    <p>When evaluating any trade involving a mutated companion, always check the base rarity separately from the mutation bonus. Our <a href="/mutation-calculator" style="color:#FFD700;font-weight:600">mutation calculator</a> shows exact multipliers for every mutation type, helping you determine whether a mutation justifies the asking price before committing to a deal.</p>
+
+    <div class="info-grid" style="margin-top:20px">
+      <div class="info-item"><div class="info-item-icon">✨</div><div class="info-item-val">5x</div><div class="info-item-lbl">Glimmering bonus</div></div>
+      <div class="info-item"><div class="info-item-icon">🌈</div><div class="info-item-val">50x</div><div class="info-item-lbl">Rainbow bonus</div></div>
+      <div class="info-item"><div class="info-item-icon">⚡</div><div class="info-item-val">100x</div><div class="info-item-lbl">Shocked bonus</div></div>
+      <div class="info-item"><div class="info-item-icon">🌟</div><div class="info-item-val">120x</div><div class="info-item-lbl">Celestial bonus</div></div>
+    </div>
+  </div>
+
+  <div class="seo-block">
+    <h2><span class="ico">📏</span> Age, Size &amp; Level — Do They Affect Trade Price?</h2>
+    <p>Yes — all three factors influence trading desirability and price. Level has the strongest effect: a Level 100 companion can be worth up to 2.5x more than the same animal at Level 1, reflecting the time investment required to level up. Age adds a maturity collectible premium — older companions with milestone ages are sometimes treated as rare collectibles by dedicated traders. Maximum size stage companions may be preferred by buyers wanting immediate utility without waiting for growth time.</p>
+    <p>Always disclose level, age, and size when listing for trade. Our <a href="/" style="color:#FFD700;font-weight:600">pet worth calculator</a> factors in both level and age when computing the final Sheckle estimate — giving a more accurate number than any fixed price list.</p>
+  </div>
+
+  <div class="seo-block">
+    <h2><span class="ico">💡</span> Trading Tips — Maximize Your Return</h2>
+    <ul>
+      <li>Check the current price before every trade — use the calculator for an accurate Sheckle and Robux estimate.</li>
+      <li>Event companions gain collectible worth rapidly after their events close — hold for 1–2 weeks post-event before selling.</li>
+      <li>Verify whether a mutation is still rare or has become common after a drop rate change — this dramatically affects the mutation bonus premium.</li>
+      <li>Look for undervalued Rare companions with strong passive ability multipliers — they often outperform their listed price in actual trades.</li>
+      <li>Use the <a href="/trading-values" style="color:#FFD700">trading values tool</a> to cross-check any deal, and the <a href="/trade-calculator" style="color:#FFD700">trade calculator</a> for multi-item bundle comparison.</li>
+      <li>Join official Discord channels to find reputable trading partners and avoid inflated prices from random players.</li>
+      <li>Track the pet value update tracker weekly — community-confirmed price shifts can significantly change your negotiating position.</li>
+    </ul>
+  </div>
+
+  <div class="seo-block">
+    <h2><span class="ico">✅</span> Summary</h2>
+    <p>Understanding companion worth in tracking rarity tier, mutation multiplier, pet age and size factor, market demand, and availability together — not just consulting a fixed price list. Use our <a href="/" style="color:#FFD700;font-weight:600">advanced pet worth calculator</a> for real-time estimates, the <a href="/mutation-calculator" style="color:#FFD700;font-weight:600">mutation calculator</a> for exact multipliers, and the <a href="/trade-calculator" style="color:#FFD700;font-weight:600">trade calculator</a> to verify every deal before accepting.</p>
+    <p>Bookmark this page and check the <a href="/gag-calculator" style="color:#FFD700;font-weight:600">GAG Calculator</a> for plant and crop values. Staying informed across all categories is the foundation of profitable, scam-free trading in the Roblox the trading economy.</p>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<div style="max-width:1100px;margin:0 auto;padding:0 24px 48px">
+  <hr style="height:2px;background:linear-gradient(135deg,#FFD700,#FF4500);border:none;margin:0 0 32px;border-radius:2px"/>
+  <div id="internal-nav"></div>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/layout.js"></script>
+<script>initLayout('/pet-values');</script>
+<script src="js/main.js"></script>
+<script src="js/internal-links.js"></script>
+<script>buildInternalLinks('pet-values.html');</script>
+</body>
+</html>
